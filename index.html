@@ -96,7 +96,6 @@ nav ul{display:flex;gap:clamp(16px,3vw,36px);list-style:none;font-weight:500;fon
 .lane{display:flex;width:max-content;gap:14px;margin-bottom:14px;animation:slide 60s linear infinite}
 .lane.back{animation-direction:reverse;animation-duration:70s}
 .lane img{width:clamp(220px,24vw,330px);aspect-ratio:16/9;object-fit:cover;border-radius:14px}
-.strip:hover .lane{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ad */
@@ -372,7 +371,7 @@ play.onclick = () => v.paused ? v.play() : v.pause();
 snd.onclick = () => { v.muted = !v.muted; if (v.paused) v.play(); label(); };
 v.onplay = v.onpause = label;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .4 }).observe(v);
+  new IntersectionObserver(es => es.at(-1).isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .4 }).observe(v);
 
 // ===== animasi =====
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
