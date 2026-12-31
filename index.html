@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yasz.worksz · video editing, motion, 3d, landing page</title>
+<meta name="description" content="gue yasz. ngedit video, bikin motion graphics, 3d produk, sama landing page. open project.">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--ink:#0e0e12;--paper:#fafafb;--sans:"Neue Haas Grotesk Display Pro","Neue Haas Display","Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.45;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,.ba:focus-within{outline:2px solid currentColor;outline-offset:4px}
+
+/* gradasi halus + grid tipis, tanpa garis kaca (ganggu buat dibaca) */
+section{position:relative;padding:clamp(28px,4vw,60px) var(--pad);overflow:hidden;isolation:isolate}
+.light{color:var(--ink);background:
+  linear-gradient(var(--paper),transparent 160px calc(100% - 160px),var(--paper)),
+  radial-gradient(60% 55% at 72% 30%,rgba(20,20,30,.075),transparent 70%),radial-gradient(45% 45% at 8% 80%,rgba(20,20,30,.045),transparent 70%),#fafafb}
+.dark{color:#fff;background:
+  linear-gradient(var(--ink),transparent 160px calc(100% - 160px),var(--ink)),
+  radial-gradient(55% 45% at 75% 22%,rgba(255,255,255,.09),transparent 70%),radial-gradient(50% 40% at 12% 75%,rgba(255,255,255,.055),transparent 70%),#0e0e12}
+section::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,currentColor 1px,transparent 1px) 0 0/216px 100%,linear-gradient(currentColor 1px,transparent 1px) 0 0/100% 225px;opacity:.09;
+  -webkit-mask-image:linear-gradient(transparent,#000 180px calc(100% - 180px),transparent);mask-image:linear-gradient(transparent,#000 180px calc(100% - 180px),transparent)}
+/* batas putih <-> hitam: melengkung, ikut garis tipis berbintang (bukan garis lurus, bukan gradasi) */
+.cut{position:relative;height:clamp(90px,11vw,160px);margin:-1px 0}
+.cut svg{display:block;width:100%;height:100%}
+.cut .l{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.55}
+.cut .star{left:29.5%;top:20%;transform:translate(-50%,-50%)}
+.cut.to-dark{background:#fafafb;color:#0e0e12}
+.cut.to-dark .f{fill:#0e0e12}
+.cut.to-light{background:#0e0e12;color:#fff;transform:scaleX(-1)}
+.cut.to-light .f{fill:#fafafb}
+section.light::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:-1;background:linear-gradient(transparent,rgba(250,250,251,.95))}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.curve{position:absolute;left:0;width:100%;height:220px;z-index:-1;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.55}
+.star{position:absolute;width:var(--s,18px);height:var(--s,18px);background:currentColor;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);pointer-events:none}
+
+/* headlines are images made from the real fonts */
+.t{display:block;height:auto;max-width:100%}
+.dark .t,.dark .logo{filter:invert(1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+nav{position:absolute;z-index:5;top:0;left:0;right:0;padding:26px var(--pad)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{width:104px}
+nav ul{display:flex;gap:clamp(16px,3vw,36px);list-style:none;font-weight:500;font-size:15px}
+
+.btn{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:15px 28px;font:500 17px var(--sans);border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.dark .btn.solid{background:#fff;border-color:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* hero */
+.hero{min-height:min(100svh,940px);display:flex;align-items:center;padding-top:110px}
+.hero .wrap{width:100%;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero .halo{width:min(100%,560px)}
+.hero .gue{width:min(78%,440px);margin-top:8px}
+.lead{font-size:clamp(18px,2vw,24px);max-width:30ch;margin-top:26px;font-weight:300}
+.hero .ba{height:min(68svh,620px);margin:0 auto}
+.hint{text-align:center;font-size:14px;margin-top:14px;font-weight:500}
+
+/* half mesh slider */
+.ba{--p:50%;position:relative;width:auto;max-width:100%;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ba .r{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .w{clip-path:inset(0 0 0 var(--p))}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:currentColor;pointer-events:none}
+.ba i::before{content:"";position:absolute;top:-4px;left:-11px;width:24px;height:24px;background:currentColor;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+
+/* headings */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.head p{font-size:18px;max-width:34ch;font-weight:300}
+
+/* 3d grid */
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border-radius:22px;padding:28px 24px 22px;background:rgba(255,255,255,.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card .ba{height:clamp(260px,36vw,430px);margin:0 auto}
+.card h3{font:500 22px var(--sans);margin-top:22px}
+.card p{font-size:15px;opacity:.75}
+
+/* video */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.tile{position:relative;border-radius:16px;padding:56px 20px 20px;background:rgba(255,255,255,.72);box-shadow:0 14px 34px rgba(10,10,20,.09);font:500 clamp(18px,2vw,24px)/1.15 var(--sans)}
+.tile::before{content:"";position:absolute;top:18px;left:18px;width:20px;height:20px;background:currentColor;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.strip{margin:0 calc(var(--pad) * -1);transform:rotate(-3deg) scale(1.04)}
+.lane{display:flex;width:max-content;gap:14px;margin-bottom:14px;animation:slide 60s linear infinite}
+.lane.back{animation-direction:reverse;animation-duration:70s}
+.lane img{width:clamp(220px,24vw,330px);aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.strip:hover .lane{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ad */
+.ad{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center}
+.ad video{width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;margin:0 auto;background:#000;box-shadow:0 0 90px rgba(120,220,190,.16)}
+
+/* price */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price{display:flex;flex-direction:column;border-radius:22px;padding:30px 26px;background:rgba(255,255,255,.82);box-shadow:0 18px 44px rgba(10,10,20,.09)}
+.price h3{font:500 24px var(--sans)}
+.price .from{font-size:14px;margin-top:22px}
+.price .num{font:300 clamp(36px,4vw,52px)/1.05 var(--sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.price ul{list-style:none;margin-top:22px;font-size:16px}
+.price li{padding:11px 0;border-top:1px solid rgba(14,14,18,.14)}
+.note{font-size:14px;margin-top:22px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid rgba(255,255,255,.4);padding-top:18px}
+.steps li::before{content:counter(s);display:block;font:300 48px/1 var(--sans);margin-bottom:28px}
+.steps b{display:block;font:500 21px var(--sans);margin-bottom:6px}
+.steps p{font-size:15px;opacity:.75}
+
+/* contact */
+.end{text-align:center;padding-bottom:40px}
+.end .t{margin:0 auto}
+.end .row{justify-content:center}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:110px;font-size:14px;text-align:left}
+
+@media (max-width:900px){
+  .hero .wrap,.ad{grid-template-columns:1fr}
+  .hero .ba{height:54svh}
+  .grid3{grid-template-columns:1fr}
+  .tiles,.steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .grid4{grid-template-columns:minmax(0,1fr)}
+  .card .ba{height:340px}
+  nav ul{font-size:14px}
+  .logo{width:84px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lane{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="light-nav">
+  <div class="wrap">
+    <a href="#top"><img class="logo" src="img/logo.png" alt="yasz.worksz"></a>
+    <ul>
+      <li><a href="#works">works</a></li>
+      <li><a href="#services">services</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+<section class="light hero">
+  <span class="star" style="left:47%;top:19%"></span><span class="star" style="right:7%;top:30%;--s:14px"></span><span class="star" style="left:9%;bottom:12%;--s:14px"></span>
+  <div class="wrap">
+    <div>
+      <h1><span class="sr">halo, gue yasz.</span><img class="t halo" src="img/t-halo.png" alt=""><img class="t gue" src="img/t-gue.png" alt=""></h1>
+      <p class="lead">ngedit video, bikin motion graphics, 3d produk, sama landing page. lagi open project.</p>
+      <div class="row">
+        <a class="btn solid" href="#works">see my work</a>
+        <a class="btn" href="#contact">dm gue</a>
+      </div>
+    </div>
+    <div>
+      <div class="ba" data-ratio="bottle"><img class="r" src="img/bottle-r.webp" alt="botol parfum, hasil render"><img class="w" src="img/bottle-w.webp" alt="botol parfum, wireframe"><i></i><input type="range" min="0" max="100" value="50" aria-label="geser buat liat render dan wireframe"></div>
+      <p class="hint">swipe kiri kanan</p>
+    </div>
+  </div>
+</section>
+
+<div class="cut to-dark" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="f" d="M0 115C320 35 560 35 760 90S1180 160 1440 80V161H0Z"/><path class="l" vector-effect="non-scaling-stroke" d="M0 95C320 15 560 15 760 70S1180 140 1440 60"/></svg><span class="star"></span></div>
+
+<section class="dark" id="works">
+  <span class="star" style="right:9%;top:2%"></span><span class="star" style="left:4%;top:46%;--s:13px"></span>
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="sr">3d, liat dalemannya.</span><img class="t" style="width:min(100%,620px)" src="img/t-3d.png" alt=""></h2>
+      <p>kiri hasil render, kanan wireframe. swipe garisnya buat liat isinya.</p>
+    </div>
+    <div class="grid4">
+      <article class="card">
+        <div class="ba" data-ratio="jersey"><img class="r" src="img/jersey-r.webp" alt="jersey, hasil render" loading="lazy"><img class="w" src="img/jersey-w.webp" alt="jersey, wireframe" loading="lazy"><i></i><input type="range" min="0" max="100" value="50" aria-label="swipe jersey"></div>
+        <h3>jersey.</h3><p>desain 2d ditempel ke baju 3d.</p>
+      </article>
+      <article class="card">
+        <div class="ba" data-ratio="booth"><img class="r" src="img/booth-r.webp" alt="photobooth, hasil render" loading="lazy"><img class="w" src="img/booth-w.webp" alt="photobooth, wireframe" loading="lazy"><i></i><input type="range" min="0" max="100" value="50" aria-label="swipe photobooth"></div>
+        <h3>photobooth.</h3><p>dibikin buat video teaser.</p>
+      </article>
+      <article class="card">
+        <div class="ba" data-ratio="bottle"><img class="r" src="img/bottle-r.webp" alt="parfum, hasil render" loading="lazy"><img class="w" src="img/bottle-w.webp" alt="parfum, wireframe" loading="lazy"><i></i><input type="range" min="0" max="100" value="50" aria-label="swipe parfum"></div>
+        <h3>parfum.</h3><p>botol, label, sama cairannya.</p>
+      </article>
+      <article class="card">
+        <div class="ba" data-ratio="hvriz"><img class="r" src="img/hvriz-r.webp" alt="logo 3d, hasil render" loading="lazy"><img class="w" src="img/hvriz-w.webp" alt="logo 3d, wireframe" loading="lazy"><i></i><input type="range" min="0" max="100" value="50" aria-label="swipe logo"></div>
+        <h3>logo.</h3><p>tadinya gepeng, jadi 3d.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="cut to-light" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="f" d="M0 115C320 35 560 35 760 90S1180 160 1440 80V161H0Z"/><path class="l" vector-effect="non-scaling-stroke" d="M0 95C320 15 560 15 760 70S1180 140 1440 60"/></svg><span class="star"></span></div>
+
+<section class="light">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="sr">video yang enak ditonton.</span><img class="t" style="width:min(100%,640px)" src="img/t-video.png" alt=""></h2>
+      <p>menu cafe, motion kampus, teaser, sampai konten event.</p>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <div class="lane" data-frames="menu_1,uns_1,panther_0,runfest_0,menu_4,arnar_5,ktrash_10,menu_3"></div>
+    <div class="lane back" data-frames="menu_2,solu_5,ktrash_11,arnar_2,kabut_2,menu_11,hgr_5,open_11"></div>
+  </div>
+  <div class="wrap tiles">
+    <div class="tile">tugas<br>kuliah.</div>
+    <div class="tile">acara &amp;<br>event.</div>
+    <div class="tile">cinematic<br>video.</div>
+    <div class="tile">motion<br>graphics.</div>
+  </div>
+</section>
+
+<div class="cut to-dark" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="f" d="M0 115C320 35 560 35 760 90S1180 160 1440 80V161H0Z"/><path class="l" vector-effect="non-scaling-stroke" d="M0 95C320 15 560 15 760 70S1180 140 1440 60"/></svg><span class="star"></span></div>
+
+<section class="dark">
+  <span class="star" style="right:8%;top:14%"></span>
+  <div class="wrap ad">
+    <video id="ad" src="video/aurora.mp4" poster="img/aurora.jpg" muted loop playsinline preload="metadata" aria-label="video iklan parfum SOLU Aurora"></video>
+    <div>
+      <h2><span class="sr">iklan parfum, full 3d.</span><img class="t" style="width:min(100%,560px)" src="img/t-iklan.png" alt=""></h2>
+      <p class="lead">iklan SOLU Aurora. botol, air, sama suasananya dibikin di blender, nggak pake syuting.</p>
+      <div class="row">
+        <button class="btn solid" id="play" type="button">play</button>
+        <button class="btn" id="sound" type="button">sound on</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cut to-light" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="f" d="M0 115C320 35 560 35 760 90S1180 160 1440 80V161H0Z"/><path class="l" vector-effect="non-scaling-stroke" d="M0 95C320 15 560 15 760 70S1180 140 1440 60"/></svg><span class="star"></span></div>
+
+<section class="light" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2><span class="sr">services.</span><img class="t" style="width:min(100%,460px)" src="img/t-services.png" alt=""></h2>
+      <p>harga mulai dari. kirim dulu contoh sama durasinya, baru gue kasih harga pasti.</p>
+    </div>
+    <div class="grid3">
+      <article class="price">
+        <h3>video editing</h3>
+        <p class="from">mulai</p><p class="num">Rp100rb</p>
+        <ul><li>1 video sampai 60 detik</li><li>dari footage lo</li><li>sekitar 2 hari</li><li>revisi 2 kali</li></ul>
+      </article>
+      <article class="price">
+        <h3>video 3d produk</h3>
+        <p class="from">mulai</p><p class="num">Rp200rb</p>
+        <ul><li>1 video 10 detik, 1 produk</li><li>format 9:16</li><li>sekitar 3 hari</li><li>revisi 2 kali</li></ul>
+      </article>
+      <article class="price">
+        <h3>landing page</h3>
+        <p class="from">mulai</p><p class="num">Rp500rb</p>
+        <ul><li>1 halaman sederhana</li><li>enak dibuka di HP</li><li>sekitar 3 hari</li><li>revisi 2 kali</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="cut to-dark" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="f" d="M0 115C320 35 560 35 760 90S1180 160 1440 80V161H0Z"/><path class="l" vector-effect="non-scaling-stroke" d="M0 95C320 15 560 15 760 70S1180 140 1440 60"/></svg><span class="star"></span></div>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="head"><h2><span class="sr">alurnya gini.</span><img class="t" style="width:min(100%,560px)" src="img/t-alur.png" alt=""></h2></div>
+    <ol class="steps">
+      <li><b>chat</b><p>ceritain mau bikin apa, kirim contoh yang lo suka.</p></li>
+      <li><b>DP 50%</b><p>deal harga sama deadline, baru gue kerjain.</p></li>
+      <li><b>preview</b><p>lo cek hasil yang masih ada watermark. revisi 2 kali.</p></li>
+      <li><b>file final</b><p>lunasin, file bersihnya gue kirim.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="cut to-light" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path class="f" d="M0 115C320 35 560 35 760 90S1180 160 1440 80V161H0Z"/><path class="l" vector-effect="non-scaling-stroke" d="M0 95C320 15 560 15 760 70S1180 140 1440 60"/></svg><span class="star"></span></div>
+
+<section class="light end" id="contact">
+  <svg class="curve" style="top:58%" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 60C260 170 520 200 760 120S1180 20 1440 130"/></svg>
+  <span class="star" style="left:14%;top:30%"></span><span class="star" style="right:16%;top:22%;--s:14px"></span>
+  <div class="wrap">
+    <h2><span class="sr">punya footage? dm aja.</span><img class="t" style="width:min(100%,760px)" src="img/t-dm.png" alt=""></h2>
+    <div class="row">
+      <a class="btn solid" href="https://www.instagram.com/yasz.worksz/" target="_blank" rel="noopener">dm @yasz.worksz</a>
+      <a class="btn" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <footer><span>yasz.worksz</span><span>editor iya, ngoding iya.</span></footer>
+  </div>
+</section>
+</main>
+
+<script>
+// isi nomor WhatsApp di sini (format 628xxxx) kalau mau tombolnya muncul
+const WA = '';
+
+if (WA) { const a = document.getElementById('wa'); a.href = 'https://wa.me/' + WA; a.hidden = false; }
+
+const RATIO = {"bottle": "482 / 1200", "jersey": "1104 / 1200", "booth": "1008 / 1200", "hvriz": "1106 / 619"};
+document.querySelectorAll('.ba').forEach(el => {
+  el.style.aspectRatio = RATIO[el.dataset.ratio];
+  el.querySelector('input').addEventListener('input', e => el.style.setProperty('--p', e.target.value + '%'));
+});
+
+document.querySelectorAll('.lane').forEach(lane => {
+  const names = lane.dataset.frames.split(',');
+  [...names, ...names].forEach(n => {
+    const im = new Image(); im.src = 'img/f/' + n + '.jpg'; im.alt = ''; im.loading = 'lazy'; lane.appendChild(im);
+  });
+});
+
+const v = document.getElementById('ad'), play = document.getElementById('play'), snd = document.getElementById('sound');
+const label = () => { play.textContent = v.paused ? 'play' : 'pause'; snd.textContent = v.muted ? 'sound on' : 'sound off'; };
+play.onclick = () => v.paused ? v.play() : v.pause();
+snd.onclick = () => { v.muted = !v.muted; if (v.paused) v.play(); label(); };
+v.onplay = v.onpause = label;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .4 }).observe(v);
+</script>
+</body>
+</html>
