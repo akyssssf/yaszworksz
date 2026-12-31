@@ -14,7 +14,10 @@ html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.45;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,.ba:focus-within{outline:2px solid currentColor;outline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* kotak di slider cuma buat keyboard, bukan pas diklik atau disentuh */
+.ba:has(input:focus-visible){outline:2px solid currentColor;outline-offset:4px}
+.ba input{-webkit-tap-highlight-color:transparent;outline:none}
 
 /* gradasi halus + grid tipis, tanpa garis kaca (ganggu buat dibaca) */
 section{position:relative;padding:clamp(28px,4vw,60px) var(--pad);overflow:hidden;isolation:isolate}
